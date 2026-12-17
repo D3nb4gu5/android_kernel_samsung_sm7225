@@ -55,13 +55,15 @@ jobs:
 
           make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error -Wno-implicit-function-declaration"
-
-
+          
 
       - name: Upload Kernel Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: a52xq-blitzhagen-kernel
-          path: |
-            out/arch/arm64/boot/Image.gz
-            out/arch/arm64/boot/dtb*
+         name: a52xq-blitzhagen-kernel
+         path: |
+           out/arch/arm64/boot/Image*
+           out/arch/arm64/boot/dtb*
+           out/arch/arm64/boot/dtbo.img
+         if-no-files-found: warn
+
