@@ -10,11 +10,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 zip wget xz-utils
-      - name: Download Proton Clang
+      - name: Download AOSP Clang
         run: |
           mkdir -p clang
-          wget -q https://github.com -O clang.tar.gz
-          tar -xzf clang.tar.gz -C clang --strip-components=1
+          curl -L https://googlesource.com -o clang.tar.gz
+          tar -xzf clang.tar.gz -C clang
+          rm -f clang.tar.gz
+
       - name: Compile Kernel
         run: |
           export PATH="$PWD/clang/bin:$PATH"
