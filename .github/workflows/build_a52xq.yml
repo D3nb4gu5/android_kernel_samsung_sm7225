@@ -29,6 +29,8 @@ jobs:
           sed -i 's/print \(.*\),/print(\1, end=" ")/g' scripts/gcc-wrapper.py
           sed -i 's/print \([^(].*\)/print(\1)/g' scripts/gcc-wrapper.py
           sed -i 's|#include "drivers/block/loop.h"|#include "../../../drivers/block/loop.h"|g' security/samsung/five/five_porting.h
+          sed -i 's/\.mount2/\.mount/g' fs/sdcardfs/main.c
+          sed -i 's/sdcardfs_mount(struct vfsmount \*mnt, struct file_system_type/sdcardfs_mount(struct file_system_type/g' fs/sdcardfs/main.c
 
           export PATH="$PWD/clang/bin:$PATH"
           export ARCH=arm64
