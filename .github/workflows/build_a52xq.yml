@@ -10,12 +10,19 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex git libssl-dev libelf-dev python3 zip wget xz-utils
-      - name: Download AOSP Clang
+      - name: Setup Clang & LLD
         run: |
-          mkdir -p clang
-          curl -L "https://googlesource.com://googlesource.com+archive/refs/heads/main/clang-r547379.tar.gz" -o clang.tar.gz
-          tar -xzf clang.tar.gz -C clang
-          rm -f clang.tar.gz
+          sudo apt-get update && sudo apt-get install -y clang lld llvm binutils-aarch64-linux-gnu
+          mkdir -p clang/bin
+          ln -sf $(which clang) clang/bin/clang
+          ln -sf $(which ld.lld) clang/bin/ld.lld
+          ln -sf $(which llvm-ar) clang/bin/llvm-ar
+          ln -sf $(which llvm-nm) clang/bin/llvm-nm
+          ln -sf $(which llvm-objcopy) clang/bin/llvm-objcopy
+          ln -sf $(which llvm-objdump) clang/bin/llvm-objdump
+          ln -sf $(which llvm-strip) clang/bin/llvm-strip
+          ln -sf $(which aarch64-linux-gnu-as) clang/bin/aarch64-linux-gnu-as
+          ln -sf $(which aarch64-linux-gnu-ld) clang/bin/aarch64-linux-gnu-ld
 
       - name: Compile Kernel
         run: |
