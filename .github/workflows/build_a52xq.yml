@@ -49,7 +49,7 @@ jobs:
             -e CONFIG_EROFS_FS \
             -e CONFIG_FUSE_FS
 
-          sed -i '1i #define HW_INFO_MACRO 0\n#define SW_INFO_MACRO 1\n#define VENDOR_INFO_MACRO 2\n#define PROCESS_INFO_MACRO 3\n#define CRITERION_REV_MACRO 4' techpack/camera/drivers/cam_sensor_module/cam_eeprom/cam_eeprom_core.c
+          sed -i '1i #define HW_INFO_MACRO ""\n#define SW_INFO_MACRO ""\n#define VENDOR_INFO_MACRO ""\n#define PROCESS_INFO_MACRO ""\n#define CRITERION_REV_MACRO 0' techpack/camera/drivers/cam_sensor_module/cam_eeprom/cam_eeprom_core.c
           make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error -Wno-implicit-function-declaration"
 
