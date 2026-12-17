@@ -28,17 +28,28 @@ jobs:
         run: |
           sed -i 's/print \(.*\),/print(\1, end=" ")/g' scripts/gcc-wrapper.py
           sed -i 's/print \([^(].*\)/print(\1)/g' scripts/gcc-wrapper.py
-          sed -i 's|#include "drivers/block/loop.h"|#include "../../../drivers/block/loop.h"|g' security/samsung/five/five_porting.h
-          sed -i 's/\.mount2/\.mount/g' fs/sdcardfs/main.c
-          sed -i 's/struct vfsmount \*mnt, //g' fs/sdcardfs/main.c
-
 
           export PATH="$PWD/clang/bin:$PATH"
           export ARCH=arm64
           export SUBARCH=arm64
 
           make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- a52xq_defconfig
-          make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error=implicit-function-declaration -Wno-implicit-function-declaration"
+
+          ./scripts/config --file out/.config \
+            -d CONFIG_FIVE \
+            -d CONFIG_SDCARD_FS \
+            -d CONFIG_PROCA \
+            -d CONFIG_UH \
+            -d CONFIG_RKP \
+            -d CONFIG_KDP \
+            -d CONFIG_SECURITY_DEFEX \
+            -e CONFIG_EROFS_FS \
+            -e CONFIG_FUSE_FS
+
+          make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+
+          make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error"
+
 
       - name: Upload Kernel Artifacts
         uses: actions/upload-artifact@v4
