@@ -13,7 +13,7 @@ jobs:
       - name: Download AOSP Clang
         run: |
           mkdir -p clang
-          curl -L https://googlesource.com -o clang.tar.gz
+          curl -L "https://googlesource.com://googlesource.com+archive/refs/heads/main/clang-r547379.tar.gz" -o clang.tar.gz
           tar -xzf clang.tar.gz -C clang
           rm -f clang.tar.gz
 
