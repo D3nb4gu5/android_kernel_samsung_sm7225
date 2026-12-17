@@ -51,6 +51,7 @@ jobs:
 
           sed -i '1i #define HW_INFO_MACRO ""\n#define SW_INFO_MACRO ""\n#define VENDOR_INFO_MACRO ""\n#define PROCESS_INFO_MACRO ""\n#define CRITERION_REV_MACRO 0' techpack/camera/drivers/cam_sensor_module/cam_eeprom/cam_eeprom_core.c
           sed -i '1i #define SEC_TSP_LOG_EXTRA_SIZE 64\n#define SEC_TSP_LOG_TIMESTAMP_SIZE 32' drivers/input/sec_input/sec_tsp_log.c
+          sed -i '1i struct sec_ts_data *ptsp;' drivers/input/sec_input/sec_tsp_dumpkey.c
 
           make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
           make -j$(nproc) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error -Wno-implicit-function-declaration"
